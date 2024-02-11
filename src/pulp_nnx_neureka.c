@@ -25,14 +25,19 @@
 #include <stdint.h>
 #include <sys/types.h>
 
+<<<<<<< HEAD
 void neureka_nnx_init(const neureka_dev_t *dev, neureka_siracusa_conf_t *conf) {
   neureka_siracusa_open(conf);
+=======
+void neureka_nnx_init(neureka_dev_t *dev, neureka_bsp_conf_t *conf) {
+  neureka_bsp_open(conf);
+>>>>>>> e7db934 (Add support for pulp-nnx as N-EUREKA testbench driver.)
   hwpe_soft_clear(&dev->hwpe_dev);
 }
 
 void neureka_nnx_term(const neureka_dev_t *dev) {
   hwpe_soft_clear(&dev->hwpe_dev);
-  neureka_siracusa_close();
+  neureka_bsp_close();
 }
 
 int neureka_nnx_dispatch_check(const neureka_dev_t *dev) {
@@ -41,7 +46,7 @@ int neureka_nnx_dispatch_check(const neureka_dev_t *dev) {
 
 void neureka_nnx_dispatch_wait(const neureka_dev_t *dev) {
   while (!neureka_nnx_dispatch_check(dev)) {
-    neureka_siracusa_event_wait_and_clear();
+    neureka_bsp_event_wait_and_clear();
   }
 }
 
@@ -70,6 +75,6 @@ int neureka_nnx_resolve_check(const neureka_dev_t *dev, neureka_task_t *task) {
 
 void neureka_nnx_resolve_wait(const neureka_dev_t *dev, neureka_task_t *task) {
   while (!neureka_nnx_resolve_check(dev, task)) {
-    neureka_siracusa_event_wait_and_clear();
+    neureka_bsp_event_wait_and_clear();
   }
 }
