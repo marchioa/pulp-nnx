@@ -25,13 +25,8 @@
 #include <stdint.h>
 #include <sys/types.h>
 
-<<<<<<< HEAD
-void neureka_nnx_init(const neureka_dev_t *dev, neureka_siracusa_conf_t *conf) {
-  neureka_siracusa_open(conf);
-=======
-void neureka_nnx_init(neureka_dev_t *dev, neureka_bsp_conf_t *conf) {
+void neureka_nnx_init(const neureka_dev_t *dev, neureka_bsp_conf_t *conf) {
   neureka_bsp_open(conf);
->>>>>>> e7db934 (Add support for pulp-nnx as N-EUREKA testbench driver.)
   hwpe_soft_clear(&dev->hwpe_dev);
 }
 
@@ -79,6 +74,6 @@ void neureka_nnx_resolve_wait(const neureka_dev_t *dev, neureka_task_t *task) {
   }
 }
 
-void neureka_nnx_read_ecc_regs(neureka_dev_t *dev, uint32_t *ecc_regs) {
+void neureka_nnx_read_ecc_regs(const neureka_dev_t *dev, uint32_t *ecc_regs) {
   hwpe_ecc_regs_check(&dev->hwpe_dev, ecc_regs, NEUREKA_ECC_REGS_NUM);
 }
