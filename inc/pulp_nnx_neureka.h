@@ -25,7 +25,7 @@
 
 /* PULP-NNX interface */
 
-void neureka_nnx_init(const neureka_dev_t *dev, neureka_siracusa_conf_t *conf);
+void neureka_nnx_init(const neureka_dev_t *dev, neureka_bsp_conf_t *conf);
 void neureka_nnx_term(const neureka_dev_t *dev);
 
 /** neureka_nnx_dispatch_check

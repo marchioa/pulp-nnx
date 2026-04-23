@@ -36,10 +36,37 @@ if (${USE_NE16})
 endif()
 
 if (${USE_NEUREKA})
-	message(STATUS "[PULP-NNX] Using the N-EUREKA accelerator.")
+	set(NEUREKA_BSP "siracusa" CACHE STRING "NEUREKA BSP variant to use (astral, siracusa, pulp_cluster, testbench).")
+	set_property(CACHE NEUREKA_BSP PROPERTY STRINGS astral siracusa pulp_cluster testbench)
+
+	if (NEUREKA_BSP STREQUAL "astral")
+		set(NEUREKA_BSP_SRC neureka/bsp/astral/neureka_astral_bsp.c)
+		set(NEUREKA_BSP_INC neureka/bsp/astral)
+		set(NEUREKA_BSP_DEFINE NNX_NEUREKA_ASTRAL)
+	elseif (NEUREKA_BSP STREQUAL "siracusa")
+		set(NEUREKA_BSP_SRC neureka/bsp/siracusa/neureka_siracusa_bsp.c)
+		set(NEUREKA_BSP_INC neureka/bsp/siracusa)
+		set(NEUREKA_BSP_DEFINE "")
+	elseif (NEUREKA_BSP STREQUAL "pulp_cluster")
+		set(NEUREKA_BSP_SRC neureka/bsp/pulp_cluster/neureka_pulp_cluster_bsp.c)
+		set(NEUREKA_BSP_INC neureka/bsp/pulp_cluster)
+		set(NEUREKA_BSP_DEFINE NNX_NEUREKA_PULP_CLUSTER)
+	elseif (NEUREKA_BSP STREQUAL "testbench")
+		set(NEUREKA_BSP_SRC neureka/bsp/testbench/neureka_testbench_bsp.c)
+		set(NEUREKA_BSP_INC neureka/bsp/testbench)
+		set(NEUREKA_BSP_DEFINE NNX_NEUREKA_TESTBENCH)
+	else()
+		message(FATAL_ERROR "[PULP-NNX] Unknown NEUREKA_BSP value '${NEUREKA_BSP}'. Valid options: astral, siracusa, pulp_cluster, testbench.")
+	endif()
+
+	if (NEUREKA_BSP_DEFINE)
+		target_compile_definitions(pulp-nnx PUBLIC ${NEUREKA_BSP_DEFINE})
+	endif()
+
+	message(STATUS "[PULP-NNX] Using the N-EUREKA accelerator with BSP: ${NEUREKA_BSP}.")
 	target_sources(pulp-nnx
 		PRIVATE
-			neureka/bsp/neureka_siracusa_bsp.c
+			${NEUREKA_BSP_SRC}
 			neureka/hal/neureka.c
 			neureka/hal/neureka_task.c
 			src/pulp_nnx_neureka.c
@@ -47,6 +74,7 @@ if (${USE_NEUREKA})
 	target_include_directories(pulp-nnx
 		PUBLIC
 			neureka/bsp
+			${NEUREKA_BSP_INC}
 			neureka/hal
 			neureka/gvsoc
 		)
